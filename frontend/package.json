@@ -1,0 +1,16 @@
+{
+  "name": "farmcart-frontend",
+  "version": "1.0.0",
+  "description": "FarmCart - Direct Farmer Market Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "echo 'Open index.html in your browser'",
+    "dev": "echo 'Use a local server to serve the frontend'"
+  },
+  "keywords": ["farmcart", "agriculture", "ecommerce", "frontend"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

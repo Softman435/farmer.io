@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: farmcart
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && node server.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        sync: false # Set in Render dashboard
+      - key: DB_USER
+        sync: false # Set in Render dashboard
+      - key: DB_PASSWORD
+        sync: false # Set in Render dashboard
+      - key: DB_NAME
+        sync: false # Set in Render dashboard
+      - key: JWT_SECRET
+        sync: false # Set in Render dashboard
+      - key: UPI_ID
+        sync: false # Set in Render dashboard
+
+databases:
+  - name: farmcart-db
+    databaseName: farmcart
+    user: farmcart_user

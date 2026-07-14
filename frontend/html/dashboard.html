@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FarmCart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">FarmCart 🌾</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1 id="dashboardTitle">Dashboard</h1>
+            <p id="welcomeMessage">Welcome back!</p>
+        </div>
+
+        <!-- Farmer Dashboard -->
+        <div id="farmerDashboard" style="display: none;">
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('myProducts')">My Products</button>
+                <button class="tab-btn" onclick="showTab('addProduct')">Add Product</button>
+                <button class="tab-btn" onclick="showTab('orders')">Orders</button>
+                <button class="tab-btn" onclick="showTab('earnings')">Earnings</button>
+            </div>
+
+            <div id="myProducts" class="tab-content active">
+                <h2>My Products</h2>
+                <div id="farmerProductsGrid" class="products-grid"></div>
+            </div>
+
+            <div id="addProduct" class="tab-content">
+                <h2>Add New Product</h2>
+                <form id="addProductForm">
+                    <div class="form-group">
+                        <label for="productName">Product Name</label>
+                        <input type="text" id="productName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" name="category_id" required>
+                            <option value="">Select Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Description</label>
+                        <textarea id="productDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹)</label>
+                            <input type="number" id="productPrice" name="price" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productQuantity">Quantity</label>
+                            <input type="number" id="productQuantity" name="quantity" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="productUnit">Unit</label>
+                        <select id="productUnit" name="unit" required>
+                            <option value="kg">Kilogram (kg)</option>
+                            <option value="g">Gram (g)</option>
+                            <option value="L">Liter (L)</option>
+                            <option value="ml">Milliliter (ml)</option>
+                            <option value="piece">Piece</option>
+                            <option value="dozen">Dozen</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Image URL</label>
+                        <input type="text" id="productImage" name="image_url" placeholder="https://images.unsplash.com/photo-xxx">
+                        <small style="color: #666; font-size: 0.85rem;">Use direct image URLs ending in .jpg, .png, .gif, or from Unsplash</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </form>
+            </div>
+
+            <div id="orders" class="tab-content">
+                <h2>Orders</h2>
+                <div id="farmerOrdersList" class="orders-list"></div>
+            </div>
+
+            <div id="earnings" class="tab-content">
+                <h2>Earnings</h2>
+                <div class="earnings-card">
+                    <h3>Wallet Balance</h3>
+                    <p class="balance-amount" id="walletBalance">₹0.00</p>
+                    <button class="btn btn-primary" onclick="showWithdrawModal()">Withdraw</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Dashboard -->
+        <div id="customerDashboard" style="display: none;">
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('myOrders')">My Orders</button>
+                <button class="tab-btn" onclick="showTab('cart')">Cart</button>
+                <button class="tab-btn" onclick="showTab('wishlist')">Wishlist</button>
+                <button class="tab-btn" onclick="showTab('profile')">Profile</button>
+            </div>
+
+            <div id="myOrders" class="tab-content active">
+                <h2>My Orders</h2>
+                <div id="customerOrdersList" class="orders-list"></div>
+            </div>
+
+            <div id="cart" class="tab-content">
+                <h2>Shopping Cart</h2>
+                <div id="cartItems" class="cart-items"></div>
+            </div>
+
+            <div id="wishlist" class="tab-content">
+                <h2>Wishlist</h2>
+                <div id="wishlistItems" class="products-grid"></div>
+            </div>
+
+            <div id="profile" class="tab-content">
+                <h2>My Profile</h2>
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileName">Name</label>
+                        <input type="text" id="profileName" name="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" name="email" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePhone">Phone</label>
+                        <input type="tel" id="profilePhone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="profileAddress">Address</label>
+                        <textarea id="profileAddress" name="address" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profileCity">City</label>
+                            <input type="text" id="profileCity" name="city">
+                        </div>
+                        <div class="form-group">
+                            <label for="profileState">State</label>
+                            <input type="text" id="profileState" name="state">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profilePincode">Pincode</label>
+                        <input type="text" id="profilePincode" name="pincode">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FarmCart</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">FarmCart 🌾 (Admin)</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin.html">Admin Dashboard</a></li>
+                <li><a href="#" id="logoutLink">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p id="welcomeMessage">Welcome Admin!</p>
+        </div>
+
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="showTab('pendingProducts')">Pending Products</button>
+            <button class="tab-btn" onclick="showTab('allProducts')">All Products</button>
+            <button class="tab-btn" onclick="showTab('allUsers')">All Users</button>
+            <button class="tab-btn" onclick="showTab('allOrders')">All Orders</button>
+            <button class="tab-btn" onclick="showTab('allFarmers')">All Farmers</button>
+        </div>
+
+        <div id="pendingProducts" class="tab-content active">
+            <h2>Pending Products Approval</h2>
+            <div id="pendingProductsList" class="products-grid"></div>
+        </div>
+
+        <div id="allProducts" class="tab-content">
+            <h2>All Products</h2>
+            <div id="allProductsList" class="products-grid"></div>
+        </div>
+
+        <div id="allUsers" class="tab-content">
+            <h2>All Users</h2>
+            <div id="usersList"></div>
+        </div>
+
+        <div id="allOrders" class="tab-content">
+            <h2>All Orders</h2>
+            <div id="ordersList" class="orders-list"></div>
+        </div>
+
+        <div id="allFarmers" class="tab-content">
+            <h2>All Farmers</h2>
+            <div id="farmersList"></div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
